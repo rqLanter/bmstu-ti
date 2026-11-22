@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -15,16 +16,22 @@
   <link rel="stylesheet" href="css/normalize.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
 
+<body>
   <div class="container">
     <header class="main-header">
       <div class="main-header-wrap">
         <img class="main-logo" src="img/main-logo.svg" alt="Логотип">
-        <button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="true">
+        <button
+          class="menu-btn"
+          type="button"
+          aria-controls="main-nav"
+          aria-expanded="true"
+        >
           <span class="visually-hidden">Закрыть меню</span>
         </button>
       </div>
+
       <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
         <a href="#about">Обо мне</a>
         <a href="#skills">Навыки</a>
@@ -51,22 +58,26 @@
 
       <section class="about" id="about">
         <h2>Пара слов обо мне</h2>
+
         <div class="text-wrapper">
-        <p>Привет 👋</p>
-        <p>
-          В данный момент я учусь в магистратуре МГТУ им. Н. Э. Баумана
-          по направлению «Информатика и вычислительная техника».
-        </p>
-        <p>
-          В прошлом году защитил диплом бакалавра на тему
-          «Разработка очень сложного программного комплекса для супер-важной цели».
-          Работа была высоко оценена комиссией.
-        </p>
-        <p>
-          Также я уже успел поработать инженером в одном провайдере в Пушкино,
-          но в будущем планирую стать разработчиком сложных программных
-          комплексов и систем.
-        </p>
+          <p>Привет 👋</p>
+
+          <p>
+            В данный момент я учусь в магистратуре МГТУ им. Н. Э. Баумана
+            по направлению «Информатика и вычислительная техника».
+          </p>
+
+          <p>
+            В прошлом году защитил диплом бакалавра на тему
+            «Разработка очень сложного программного комплекса для супер-важной цели».
+            Работа была высоко оценена комиссией.
+          </p>
+
+          <p>
+            Также я уже успел поработать инженером в одном провайдере в Пушкино,
+            но в будущем планирую стать разработчиком сложных программных
+            комплексов и систем.
+          </p>
         </div>
       </section>
 
@@ -81,48 +92,23 @@
           </div>
         </div>
 
-        <dl class="skill-list">
-          <dt class="skill-item skill-item_html">HTML</dt>
-          <dd>
-            <div class="skill-level" role="img" aria-label="Уровень HTML: 40%">
-              <div style="width: 40%;"></div>
-            </div>
-          </dd>
-
-          <dt class="skill-item skill-item_css">CSS</dt>
-          <dd>
-            <div class="skill-level" role="img" aria-label="Уровень CSS: 40%">
-              <div style="width: 40%;"></div>
-            </div>
-          </dd>
-
-          <dt class="skill-item skill-item_python">Python</dt>
-          <dd>
-            <div class="skill-level" role="img" aria-label="Уровень Python: 40%">
-              <div style="width: 40%;"></div>
-            </div>
-          </dd>
-
-          <dt class="skill-item skill-item_cpp">C++</dt>
-          <dd>
-            <div class="skill-level" role="img" aria-label="Уровень C++: 40%">
-              <div style="width: 40%;"></div>
-            </div>
-          </dd>
-        </dl>
+        
+        <dl class="skill-list"></dl>
       </section>
 
       <section class="interests" id="interests">
         <h2>Мои интересы</h2>
+
         <div class="text-wrapper">
-        <p>
-          Наибольший интерес для меня в данный момент представляет
-          программирование и изучение искусственного интеллекта.
-        </p>
-        <p>
-          Но помимо учёбы и работы я также люблю играть на барабанах
-          и читать зарубежную классику.
-        </p>
+          <p>
+            Наибольший интерес для меня в данный момент представляет
+            программирование и изучение искусственного интеллекта.
+          </p>
+
+          <p>
+            Но помимо учёбы и работы я также люблю играть на барабанах
+            и читать зарубежную классику.
+          </p>
         </div>
       </section>
 
@@ -131,12 +117,19 @@
 
         <ul class="contact">
           <li>
-            <a class="contact-link contact-link_phone" href="tel:+79991234567">
+            <a
+              class="contact-link contact-link_phone"
+              href="tel:+79991234567"
+            >
               +7 999 123-45-67
             </a>
           </li>
+
           <li>
-            <a class="contact-link contact-link_mail" href="mailto:email@mail.ru">
+            <a
+              class="contact-link contact-link_mail"
+              href="mailto:email@mail.ru"
+            >
               email@mail.ru
             </a>
           </li>
@@ -153,6 +146,7 @@
               <span class="visually-hidden">Github</span>
             </a>
           </li>
+
           <li>
             <a
               class="social-link social-link_vk"
@@ -163,6 +157,7 @@
               <span class="visually-hidden">ВК</span>
             </a>
           </li>
+
           <li>
             <a
               class="social-link social-link_telegram"
@@ -184,5 +179,7 @@
     </div>
   </footer>
 
+
+  <script src="js/script.js"></script>
 </body>
 </html>
