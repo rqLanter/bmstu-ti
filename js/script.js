@@ -22,17 +22,17 @@ const skills = {
     data: [
         {
             name: "HTML",
-            level: 40,
+            level: 75,
             icon: "html.svg"
         },
         {
             name: "CSS",
-            level: 40,
+            level: 60,
             icon: "css.svg"
         },
         {
             name: "Python",
-            level: 40,
+            level: 85,
             icon: "python.svg"
         },
         {
@@ -77,15 +77,16 @@ const skills = {
             dt.style.backgroundImage = `url("img/${skill.icon}")`;
 
             //.
+            const levelPercent = `${skill.level}%`;
             levelWrapper.classList.add("skill-level");
             levelWrapper.setAttribute("role", "img");
             levelWrapper.setAttribute(
                 "aria-label",
-                `Уровень ${skill.name}: ${skill.level}%`
+                `Уровень ${skill.name}: ${levelPercent}`
             );
 
-            levelBar.textContent = `${skill.level}%`;
-            levelBar.style.width = `${skill.level}%`;
+            levelBar.textContent = levelPercent;
+            levelBar.style.width = levelPercent;
 
             
             levelWrapper.append(levelBar);
