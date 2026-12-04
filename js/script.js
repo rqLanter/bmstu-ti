@@ -1,6 +1,23 @@
 
 "use strict";
 
+const menu = {
+    close() {
+        header.classList.add("main-header_closed");
+        menuButton.classList.add("menu-btn_closed");
+        menuButtonText.textContent = "Открыть меню";
+        menuButton.setAttribute("aria-expanded", "false");
+    },
+
+    open() {
+        header.classList.remove("main-header_closed");
+        menuButton.classList.remove("menu-btn_closed");
+        menuButtonText.textContent = "Закрыть меню";
+        menuButton.setAttribute("aria-expanded", "true");
+    }
+};
+
+
 const skills = {
     data: [
         {
@@ -24,6 +41,25 @@ const skills = {
             icon: "c++.svg"
         }
     ],
+
+    lastSortBy: null,
+
+    sortBy(key) {
+        if (key === this.lastSortBy) {
+            this.data.reverse();
+            return;
+        }
+
+        if (key === "name") {
+            this.data.sort((a, b) => a.name.localeCompare(b.name));
+        } else if (key === "level") {
+            this.data.sort((a, b) => a.level - b.level);
+        } else {
+            return;
+        }
+
+        this.lastSortBy = key;
+    },
 
     generateList(parentElement) {
         this.data.forEach((skill) => {
@@ -63,3 +99,32 @@ const skills = {
 
 const skillList = document.querySelector("dl.skill-list");
 skills.generateList(skillList);
+
+const skillsControls = document.querySelector(".skills-controls");
+skillsControls.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-sort]");
+    if (!button) {
+        return;
+    }
+
+    skills.sortBy(button.dataset.sort);
+    skillList.replaceChildren();
+    skills.generateList(skillList);
+});
+
+const header = document.querySelector(".main-header");
+const menuButton = document.querySelector(".menu-btn");
+const menuButtonText = menuButton.querySelector(".visually-hidden");
+
+menu.close();
+
+
+menuButton.addEventListener("click", () => {
+    const isClosed = header.classList.contains("main-header_closed");
+
+    if (isClosed) {
+        menu.open();
+    } else {
+        menu.close();
+    }
+});
