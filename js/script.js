@@ -129,3 +129,9 @@ menuButton.addEventListener("click", () => {
         menu.close();
     }
 });
+
+const themeCheckbox = document.querySelector(".switch-checkbox");
+
+themeCheckbox.addEventListener("change", () => {
+    document.body.classList.toggle("dark-theme", !themeCheckbox.checked);
+});
