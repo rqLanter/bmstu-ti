@@ -529,11 +529,11 @@ section {
   margin: auto 0;
   border: 1px solid #ccc;
   border-radius: 50%;
-  background: white url("../img/dark-theme/moon.svg") center / 24px no-repeat;
+  background: white url("../img/dark-theme/moon.svg?v=891e096") center / 24px no-repeat;
   transition: transform 0.4s;
 }
 
 .switch-checkbox:checked + .switch-slider::before {
   transform: translateX(24px);
-  background-image: url("../img/dark-theme/sun.svg");
+  background-image: url("../img/dark-theme/sun.svg?v=891e096");
 }
