@@ -131,7 +131,12 @@ button {
   text-transform: lowercase;
 }
 
-button:hover {
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+button:hover:not(:disabled) {
   background-color: var(--green);
   color: var(--bg-color);
 }

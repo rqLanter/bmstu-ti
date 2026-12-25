@@ -19,30 +19,38 @@ const menu = {
 
 
 const skills = {
-    data: [
-        {
-            name: "HTML",
-            level: 75,
-            icon: "html.svg"
-        },
-        {
-            name: "CSS",
-            level: 60,
-            icon: "css.svg"
-        },
-        {
-            name: "Python",
-            level: 85,
-            icon: "python.svg"
-        },
-        {
-            name: "C++",
-            level: 40,
-            icon: "c++.svg"
-        }
-    ],
-
+    data: [],
     lastSortBy: null,
+
+    getData(path) {
+        skillsStatus.hidden = false;
+        skillsStatus.textContent = "Загружаем навыки…";
+        retryButton.hidden = true;
+        sortButtons.forEach((button) => button.disabled = true);
+
+        return fetch(path)
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error("Ошибка загрузки: " + response.status);
+                }
+                return response.json();
+            })
+            .then((data) => {
+                if (!Array.isArray(data)) {
+                    throw new Error("Ожидался массив навыков");
+                }
+
+                this.data = data;
+                this.lastSortBy = null;
+                this.generateList(skillList);
+                skillsStatus.hidden = true;
+                sortButtons.forEach((button) => button.disabled = false);
+            })
+            .catch(() => {
+                skillsStatus.textContent = "Не удалось загрузить навыки.";
+                retryButton.hidden = false;
+            });
+    },
 
     sortBy(key) {
         if (key === this.lastSortBy) {
@@ -62,6 +70,7 @@ const skills = {
     },
 
     generateList(parentElement) {
+        parentElement.replaceChildren();
         this.data.forEach((skill) => {
             //  HTML
             const dt = document.createElement("dt");
@@ -99,9 +108,15 @@ const skills = {
 };
 
 const skillList = document.querySelector("dl.skill-list");
-skills.generateList(skillList);
-
 const skillsControls = document.querySelector(".skills-controls");
+const sortButtons = skillsControls.querySelectorAll("button[data-sort]");
+const skillsStatus = document.querySelector(".skills-status");
+const retryButton = document.querySelector(".skills-retry");
+const skillsPath = "db/skills.json";
+
+skills.getData(skillsPath);
+retryButton.addEventListener("click", () => skills.getData(skillsPath));
+
 skillsControls.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-sort]");
     if (!button) {
@@ -109,7 +124,6 @@ skillsControls.addEventListener("click", (event) => {
     }
 
     skills.sortBy(button.dataset.sort);
-    skillList.replaceChildren();
     skills.generateList(skillList);
 });
 

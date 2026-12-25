@@ -1,0 +1,6 @@
+[
+    { "name": "HTML", "level": 75, "icon": "html.svg" },
+    { "name": "CSS", "level": 60, "icon": "css.svg" },
+    { "name": "Python", "level": 85, "icon": "python.svg" },
+    { "name": "C++", "level": 40, "icon": "c++.svg" }
+]

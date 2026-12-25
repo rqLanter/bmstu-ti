@@ -14,8 +14,8 @@
   >
 
   <link rel="stylesheet" href="css/normalize.css">
-  <link rel="stylesheet" href="css/style.css?v=891e096">
-  <script src="js/script.js?v=2.6.2" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=2.7">
+  <script src="js/script.js?v=2.7" defer></script>
 </head>
 
 <body class="dark-theme">
@@ -88,12 +88,13 @@
 
           <div class="skills-controls">
             <span>Сортировать:</span>
-            <button type="button" data-sort="name">По названию</button>
-            <button type="button" data-sort="level">По уровню</button>
+            <button type="button" disabled data-sort="name">По названию</button>
+            <button type="button" disabled data-sort="level">По уровню</button>
           </div>
         </div>
 
-        
+        <p class="skills-status" role="status">Загружаем навыки…</p>
+        <button class="skills-retry" type="button" hidden>Попробовать снова</button>
         <dl class="skill-list"></dl>
       </section>
 
